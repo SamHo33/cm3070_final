@@ -18,14 +18,14 @@ Models were trained on four events and tested on an **unseen event** (Sydney Sie
 
 | Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---|---|---|---|
-| Random Forest (text only) | 0.632 | 0.622 | 0.608 | 0.607 |
-| Random Forest (all features) | 0.686 | 0.691 | 0.658 | 0.658 |
-| **SVM (all features)** | **0.692** | **0.704** | **0.661** | **0.659** |
+| Random Forest (text only) | 0.629 | 0.619 | 0.603 | 0.600 |
+| Random Forest (all features) | 0.672 | 0.679 | 0.640 | 0.637 |
+| **SVM (all features)** | **0.687** | **0.698** | **0.656** | **0.653** |
 
-**Best model: SVM with text and conversation features, macro F1 = 0.66, accuracy = 69%.** The Random Forest on the
-same features is effectively tied (macro F1 = 0.658).
-Adding the reply-based features raised macro F1 by about 5 points over text alone (0.607 → 0.658).
-With a threshold of 0.65, the Trend Emergence Score flagged 11 of the 1,221 test threads for priority triage.
+**Best model: SVM with text and conversation features, macro F1 = 0.65, accuracy = 69%.**
+For the Random Forest, adding the reply-based features raised macro F1 by about 4 points over text alone
+(0.600 → 0.637).
+With a threshold of 0.65, the Trend Emergence Score flagged 10 of the 1,221 test threads for priority triage.
 
 All feature transformers (TF-IDF, feature selection, scaling) are fitted on the training events only, so no
 information from the test event leaks into training. The confusion matrix and feature importances below are for the
@@ -107,7 +107,7 @@ Requires **Python 3.13** (the version used to develop it). An Anaconda environme
 2. Put the dataset archive in the repo root, as described above.
 
 3. Open `Final.ipynb` and run all cells from top to bottom (**Run → Run All Cells**). The whole pipeline is in the
-   first cell and takes about a minute.
+   first cell. The first run takes several minutes because it unpacks about 100,000 small files.
 
 Running the notebook will:
 
